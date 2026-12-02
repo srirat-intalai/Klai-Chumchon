@@ -153,13 +153,14 @@ Klai-Chumchon/
 ต้องมี Node.js 20+ และ PostgreSQL (ในเครื่อง หรือ Supabase ดู [docs/SUPABASE.md](docs/SUPABASE.md))
 
 ```bash
-# 1. ติดตั้งแพ็กเกจ (ทั้ง client และ server)
+# 1. ติดตั้งแพ็กเกจ (ทั้ง client และ server) ติดตั้งเสร็จจะสร้าง Prisma Client ให้เอง
 npm install
 
-# 2. ตั้งค่า (แก้ DATABASE_URL และ JWT_SECRET)
-cp server/.env.example server/.env
+# 2. ตั้งค่า: ทำครั้งแรกครั้งเดียว ถ้ามี server/.env อยู่แล้วห้ามรัน (จะทับค่าเดิม)
+#    แล้วแก้ DATABASE_URL กับ JWT_SECRET ใน server/.env
+cp -n server/.env.example server/.env
 
-# 3. สร้างตารางและใส่ข้อมูลตัวอย่าง
+# 3. สร้างตารางและใส่ข้อมูลตัวอย่าง (ครั้งแรกครั้งเดียว db:seed จะล้างข้อมูลเดิมทั้งหมด)
 npm run db:migrate
 npm run db:seed
 
